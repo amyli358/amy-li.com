@@ -12,10 +12,210 @@
 <meta property="og:url" content="https://amy-li.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="content.js" defer></script>
-<script src="game.js" defer></script>
-<script src="site.js" defer></script>
+<style>
+@font-face {
+  font-family: Onest;
+  src: url(fonts/onest.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* The script sets these three for each activity. */
+:root {
+  --bg: #1f3fd1;
+  --ink: #ffffff;
+  --accent: #ffd84d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background: var(--bg); transition: background-color .5s; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  color: var(--ink);
+  font: 17px/1.5 Onest, system-ui, sans-serif;
+  transition: color .5s;
+}
+
+button { font-family: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* The line */
+.drawing {
+  display: block;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 96px;
+  margin-top: 20px;
+  overflow: visible;
+}
+.drawing path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 15;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* The words */
+main {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: clamp(16px, 2.6vh, 28px) 80px;
+  align-items: start;
+  padding: clamp(18px, 3.6vh, 36px) clamp(20px, 5vw, 80px) clamp(16px, 3.4vh, 32px);
+}
+.intro > * {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw, 23px);
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+}
+.intro > * + * { margin-top: .6em; }
+
+.word {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: .07em;
+  text-underline-offset: .16em;
+}
+button.word { white-space: nowrap; }
+.word[aria-pressed="true"] { color: var(--accent); }
+
+/* The details for the current activity */
+.details {
+  position: relative;
+  min-width: 0;
+  min-height: 200px;
+  padding-right: 76px;
+}
+.details p { margin: 0; }
+#next {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+}
+#next:focus-visible { outline-color: var(--ink); }
+#next path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#fact { display: flex; flex-wrap: wrap; gap: 6px 40px; align-items: baseline; }
+.big {
+  font-size: clamp(27px, 2.5vw, 36px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.small { max-width: 520px; }
+.small a { font-weight: 600; white-space: nowrap; }
+.details .contact { margin: 20px -60px 0 0; font-size: 15px; }
+
+/* The 24 game */
+#game { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+.cards { display: flex; gap: 8px; }
+.cards button {
+  min-width: 60px;
+  height: 60px;
+  padding: 0 8px;
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  background: var(--bg);
+  font-size: 26px;
+  font-weight: 600;
+}
+.ops { display: flex; gap: 4px; }
+.ops button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 28px;
+}
+.cards [aria-pressed="true"], .ops [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.game-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.game-links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  text-decoration: underline;
+}
+.game-links a { font-weight: 600; white-space: nowrap; }
+
+/* Small phones: tighten up so everything still fits on one screen. */
+@media (max-width: 480px) and (max-height: 760px) {
+  body { font-size: 15px; line-height: 1.4; }
+  .drawing { min-height: 72px; margin-top: 12px; }
+  main { padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+  .intro > * { font-size: 16px; line-height: 1.4; }
+  .big { font-size: 23px; }
+  .details { min-height: 176px; padding-right: 64px; }
+  .details .contact { margin-top: 10px; font-size: 14px; }
+  #next { width: 48px; height: 48px; }
+  #game { gap: 6px 16px; }
+  .cards { gap: 6px; }
+  .cards button { min-width: 50px; height: 48px; font-size: 21px; }
+  .ops button { width: 44px; height: 44px; }
+  .game-links > * { font-size: 15px; }
+}
+
+/* Phones held sideways */
+@media (min-width: 560px) and (max-height: 480px) {
+  body { font-size: 14px; line-height: 1.4; }
+  .drawing { min-height: 72px; margin-top: 10px; }
+  main { grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 10px; padding-bottom: 10px; }
+  .intro > * { font-size: 15px; line-height: 1.35; }
+  .big { font-size: 22px; }
+  .details { min-height: 180px; padding-right: 60px; }
+  .details .contact { margin-top: 8px; font-size: 14px; }
+  #next { width: 48px; height: 48px; }
+  #game { gap: 4px 16px; }
+  .cards button { min-width: 48px; height: 44px; font-size: 20px; }
+  .ops button { width: 44px; height: 44px; }
+  .game-links > * { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body { transition: none; }
+}
+</style>
 </head>
 <body>
 <svg class="drawing" aria-hidden="true" viewBox="380 -14 680 340" preserveAspectRatio="xMidYMax meet">
@@ -55,5 +255,239 @@
     <p class="contact"><a href="mailto:amyli358@gmail.com">amyli358@gmail.com</a> · <a href="https://github.com/amyli358">GitHub</a> · <a href="https://www.linkedin.com/in/amyli127/">LinkedIn</a></p>
   </div>
 </main>
+
+<!-- Styles and scripts live in this file so the page can never load without them. -->
+<script>
+// Everything the site says about each activity, in the order the arrow visits them.
+//   title, text      what shows beside the paragraph
+//   link             optional [address, label]
+//   colors           [background, text, line and highlight]
+//   line             the drawing, as an SVG path. Start at "M0 300" and end at "H1440".
+// The words for "work" are also in the page above, so that they show without scripts.
+const ACTIVITIES = {
+  work: {
+    title: 'Engineering Manager at Datadog',
+    text: 'My team builds access controls for both people and AI agents. We’re answering one question: “How do I give agents access to my data, safely?”',
+    colors: ['#1f3fd1', '#ffffff', '#ffd84d'],
+    line: 'M0 300 H510 V282 H580 V110 H860 V282 H580 H930 V300 H510 H1440',
+  },
+  pack: {
+    title: '160 miles of the AT, solo',
+    text: 'My longest solo trip: 12 nights on the Appalachian Trail, from Uncle Johnny’s Nolichucky Hostel to Massie Gap in the Grayson Highlands, home of the wild ponies.',
+    colors: ['#0f5c43', '#fff3dc', '#ffb65c'],
+    line: 'M0 300 H470 L690 80 L668 58 L690 80 L712 58 L690 80 L910 300 H765 L690 160 L615 300 H1440',
+  },
+  mtn: {
+    title: 'Mt. Baker, 10,781 ft',
+    text: 'Up the Easton Glacier, roped up with crampons on. My favorite part was watching the sun come up.',
+    colors: ['#bfe0ff', '#14224d', '#1f45c9'],
+    line: 'M0 300 H430 L540 190 L585 225 L700 75 V20 L752 40 L700 60 V75 L790 190 L830 160 L960 300 H1440',
+  },
+  ski: {
+    title: 'Mt. Adams',
+    text: 'My latest trip: winter camped for the first time, skinned up, then skied all the way down.',
+    colors: ['#1456a0', '#ffffff', '#c9f0ff'],
+    line: 'M0 300 H420 L560 170 L604 178 L684 50 C 764 50 684 116 764 128 S 754 190 834 200 S 844 250 914 260 S 960 300 1010 300 H1440',
+  },
+  run: {
+    title: '4 marathons',
+    text: 'New York three times (2023, 2025, and 2026) and Big Sur once (2024).',
+    colors: ['#bd2d0e', '#ffffff', '#ffe0a3'],
+    line: 'M0 300 H850 A110 110 0 0 0 850 80 H590 A110 110 0 0 0 590 300 H850 A85 85 0 0 0 850 130 H590 A72 72 0 0 0 590 274 H850 A50 50 0 0 0 850 174 H590 A38 38 0 0 0 590 250 H850 C 920 250 930 300 980 300 H1440',
+  },
+  swim: {
+    title: 'Swimming',
+    text: 'Catch me at Chelsea Piers Fitness Masters swim practice!',
+    colors: ['#8be0d4', '#0b2f33', '#0a5c6b'],
+    line: 'M0 300 H370 C 390 300 392 262 400 248 q 40 -80 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 C 968 264 974 300 1000 300 H1440',
+  },
+  bike: {
+    title: 'Biking',
+    text: 'Just got my first bike this summer. I need to learn how to replace a tubeless tire...',
+    colors: ['#d4ec5a', '#1f2a08', '#3d6100'],
+    line: 'M0 300 H590 A85 85 0 1 1 590.1 300 L590 215 L650 105 H625 H675 H650 L658 128 H800 L692 215 H590 H692 L658 128 H800 L790 88 H830 H790 L845 215 L845 300 A85 85 0 1 1 845.1 300 H1440',
+  },
+  knit: {
+    title: 'The Sophie Hood',
+    text: 'What I’m knitting right now.',
+    link: ['https://www.ravelry.com/patterns/library/sophie-hood', 'See the pattern on Ravelry →'],
+    colors: ['#ffb3d6', '#3d0b26', '#a00d54'],
+    line: 'M0 300 H456' + ' c 78 0 88 -190 44 -190 s -34 190 44 190'.repeat(6) + ' H1440',
+  },
+  read: {
+    title: 'A Storm of Swords',
+    text: 'George R. R. Martin. Book three of A Song of Ice and Fire, the Game of Thrones books.',
+    link: ['https://www.goodreads.com/book/show/62291.A_Storm_of_Swords', 'On Goodreads →'],
+    colors: ['#4b2a8c', '#ffffff', '#d9b8ff'],
+    line: 'M0 300 H510 V110 C 580 76 660 76 720 116 C 780 76 860 76 930 110 V300 C 860 266 780 266 720 300 V116 V300 C 660 266 580 266 510 300 H1440',
+  },
+  cook: {
+    title: 'Deep in soup season',
+    text: 'Vegetarian kitchen, so it’s beans, greens, and lots and lots of garlic.',
+    colors: ['#ffd34d', '#33210a', '#8f3500'],
+    line: 'M0 300 H580 L562 160 H520 H562 C 575 105 660 88 700 86 C 690 62 750 62 740 86 C 780 88 865 105 878 160 H562 H920 H878 L860 300 H580 H1440',
+  },
+  // The 24 game shows instead of a title and text. Its script is below.
+  game: {
+    colors: ['#14171f', '#ffffff', '#ff7a5c'],
+    line: 'M0 300 H540 L680 170 C 722 124 690 60 622 60 C 575 60 545 90 540 130 C 545 90 575 60 622 60 C 690 60 722 124 680 170 L540 300 H870 V60 L750 225 H920 H870 V300 H1440',
+  },
+};
+</script>
+<script>
+// A small 24 game: combine four numbers, two at a time, to make 24.
+// Numbers are kept as fractions so that division stays exact.
+{
+  const HANDS = [[2, 3, 4, 6], [1, 2, 3, 4], [1, 3, 4, 6], [3, 5, 7, 9], [2, 4, 7, 8], [1, 5, 6, 8]];
+  const OPS = [['+', 'add'], ['−', 'subtract'], ['×', 'multiply'], ['÷', 'divide']];
+  const $ = (id) => document.getElementById(id);
+  let hand = 0, cards, picked, op, history;
+
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a) || 1);
+  const label = (c) => (c.d === 1 ? String(c.n) : c.n + '/' + c.d).replace('-', '−');
+
+  function calculate(a, b, op) {
+    let n, d = a.d * b.d;
+    if (op === '+') n = a.n * b.d + b.n * a.d;
+    if (op === '−') n = a.n * b.d - b.n * a.d;
+    if (op === '×') n = a.n * b.n;
+    if (op === '÷') { n = a.n * b.d; d = a.d * b.n; }
+    if (d === 0) return null;
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(n, d);
+    return { n: n / g, d: d / g };
+  }
+
+  function button(text, name, pressed, onClick) {
+    const b = document.createElement('button');
+    b.textContent = text;
+    if (name) b.setAttribute('aria-label', name);
+    b.setAttribute('aria-pressed', pressed);
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
+  // Rebuilds a row of buttons without losing the keyboard user's place.
+  function fill(row, buttons) {
+    const at = [...row.children].indexOf(document.activeElement);
+    row.replaceChildren(...buttons);
+    if (at >= 0) buttons[Math.min(at, buttons.length - 1)].focus();
+  }
+
+  function render(message) {
+    fill($('cards'), cards.map((c, i) => button(label(c), '', picked === i, () => tap(i))));
+    fill($('ops'), OPS.map(([sign, name]) => button(sign, name, op === sign, () => {
+      op = op === sign ? null : sign;
+      render();
+    })));
+    if (message) $('message').textContent = message;
+  }
+
+  function deal() {
+    cards = HANDS[hand].map((n) => ({ n, d: 1 }));
+    picked = op = null;
+    history = [];
+    render('Pick a number, an operator, then another number.');
+  }
+
+  function tap(i) {
+    if (picked === null || op === null || picked === i) {
+      picked = picked === i ? null : i;
+      return render();
+    }
+    const a = cards[picked], b = cards[i], result = calculate(a, b, op);
+    if (!result) { op = null; return render('Can’t divide by zero.'); }
+    let message = `${label(a)} ${op} ${label(b)} = ${label(result)}`;
+    history.push(cards);
+    cards = cards.map((c, j) => (j === i ? result : c)).filter((_, j) => j !== picked);
+    if (cards.length === 1) message += result.n === 24 && result.d === 1 ? '. You made 24!' : '. Not 24. Undo and try again.';
+    picked = op = null;
+    render(message);
+  }
+
+  $('undo').addEventListener('click', () => {
+    if (!history.length) return;
+    cards = history.pop();
+    picked = op = null;
+    render('Back one step.');
+  });
+  $('new-hand').addEventListener('click', () => { hand = (hand + 1) % HANDS.length; deal(); });
+  deal();
+}
+</script>
+<script>
+// Shows one activity at a time: its words, its colors, and its drawing.
+{
+  const $ = (id) => document.getElementById(id);
+  const keys = Object.keys(ACTIVITIES);
+  const words = document.querySelectorAll('[data-pick]');
+  const stillPlease = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 'work';
+  let frame;
+
+  // Points evenly spaced along a path, so that any drawing can turn into any other.
+  function sample(d) {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    const length = path.getTotalLength(), n = 420;
+    return Array.from({ length: n + 1 }, (_, i) => path.getPointAtLength(length * i / n));
+  }
+
+  function draw(to) {
+    cancelAnimationFrame(frame);
+    const line = $('line');
+    if (stillPlease.matches) { line.setAttribute('d', to); return; }
+    const a = sample(line.getAttribute('d')), b = sample(to), start = performance.now();
+    const step = (now) => {
+      const x = Math.min(1, Math.max(0, (now - start) / 700));
+      if (x === 1) { line.setAttribute('d', to); return; }
+      const e = x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+      line.setAttribute('d', 'M' + a.map((p, i) =>
+        (p.x + (b[i].x - p.x) * e).toFixed(1) + ' ' + (p.y + (b[i].y - p.y) * e).toFixed(1)).join('L'));
+      frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  function show(key) {
+    if (key === current) return;
+    current = key;
+    const { title, text, link, colors, line } = ACTIVITIES[key];
+
+    const root = document.documentElement.style;
+    ['--bg', '--ink', '--accent'].forEach((name, i) => root.setProperty(name, colors[i]));
+    document.querySelector('meta[name="theme-color"]').content = colors[0];
+    words.forEach((w) => w.setAttribute('aria-pressed', w.dataset.pick === key));
+
+    $('game').hidden = key !== 'game';
+    $('fact').hidden = key === 'game';
+    if (key !== 'game') {
+      $('big').textContent = title;
+      $('small').textContent = text;
+      $('link').hidden = !link;
+      if (link) [$('link').href, $('link').textContent] = link;
+    }
+    draw(line);
+  }
+
+  const move = (by) => show(keys[(keys.indexOf(current) + by + keys.length) % keys.length]);
+
+  words.forEach((w) => {
+    w.setAttribute('aria-pressed', w.dataset.pick === current);
+    w.addEventListener('click', () => show(w.dataset.pick));
+    if (w.tagName !== 'BUTTON') w.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(w.dataset.pick); }
+    });
+  });
+  $('next').addEventListener('click', () => move(1));
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowRight') move(1);
+    else if (e.key === 'ArrowLeft') move(-1);
+    else return;
+    e.preventDefault();
+  });
+}
+</script>
 </body>
 </html>
