@@ -37,13 +37,13 @@ const ACTIVITIES = {
   },
   swim: {
     title: 'Swimming',
-    text: 'My latest swim is coming here soon.',
+    text: 'Catch me at Chelsea Piers Fitness Masters swim practice!',
     colors: ['#8be0d4', '#0b2f33', '#0a5c6b'],
     line: 'M0 300 H370 C 390 300 392 262 400 248 q 40 -80 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 C 968 264 974 300 1000 300 H1440',
   },
   bike: {
     title: 'Biking',
-    text: 'My latest ride is coming here soon.',
+    text: 'Just got my first bike this summer. I need to learn how to replace a tubeless tire...',
     colors: ['#d4ec5a', '#1f2a08', '#3d6100'],
     line: 'M0 300 H590 A85 85 0 1 1 590.1 300 L590 215 L650 105 H625 H675 H650 L658 128 H800 L692 215 H590 H692 L658 128 H800 L790 88 H830 H790 L845 215 L845 300 A85 85 0 1 1 845.1 300 H1440',
   },
