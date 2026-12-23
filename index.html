@@ -1,140 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amy Li</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: #2d2d2d;
-            background: #fafafa;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 640px;
-            margin: 0 auto;
-            padding: 80px 24px;
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .tagline {
-            font-size: 1.1rem;
-            color: #555;
-            margin-bottom: 40px;
-        }
-
-        section {
-            margin-bottom: 40px;
-        }
-
-        h2 {
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #888;
-            margin-bottom: 16px;
-        }
-
-        .entry {
-            margin-bottom: 24px;
-        }
-
-        .entry-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .entry-title {
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .entry-date {
-            font-size: 0.9rem;
-            color: #888;
-            white-space: nowrap;
-        }
-
-        .entry-subtitle {
-            color: #555;
-            font-size: 0.95rem;
-        }
-
-        .links {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .links a {
-            color: #2d2d2d;
-            text-decoration: none;
-            border-bottom: 1px solid #ccc;
-            transition: border-color 0.2s;
-        }
-
-        .links a:hover {
-            border-color: #2d2d2d;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amy Li</title>
+<meta name="description" content="I’m Amy, an Engineering Manager at Datadog. I build access controls for humans and agents.">
+<meta name="theme-color" content="#1f3fd1">
+<meta property="og:title" content="Amy Li">
+<meta property="og:description" content="I build access controls (for humans and agents) at Datadog.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amy-li.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="content.js" defer></script>
+<script src="game.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1>Amy Li</h1>
-        <p class="tagline">Senior Software Engineer at Datadog &middot; New York, NY</p>
+<svg class="drawing" aria-hidden="true" viewBox="380 -14 680 340" preserveAspectRatio="xMidYMax meet">
+  <path id="line" d="M0 300 H510 V282 H580 V110 H860 V282 H580 H930 V300 H510 H1440"/>
+</svg>
 
-        <section>
-            <h2>Experience</h2>
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title">Datadog</span>
-                    <span class="entry-date">2025 &ndash; Present</span>
-                </div>
-                <p class="entry-subtitle">Senior Software Engineer</p>
-            </div>
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title">Google</span>
-                    <span class="entry-date">2021 &ndash; 2025</span>
-                </div>
-                <p class="entry-subtitle">Software Engineer</p>
-            </div>
-        </section>
+<main>
+  <div class="intro">
+    <!-- The first link is a span because a real button can't wrap across lines. -->
+    <h1>I’m Amy. I build <span role="button" tabindex="0" class="word" data-pick="work" aria-pressed="true">access controls (for humans and agents)</span> at Datadog.</h1>
+    <p>Outside, I go <button class="word" data-pick="pack">backpacking</button>, <button class="word" data-pick="mtn">mountaineering</button>, <button class="word" data-pick="ski">backcountry skiing</button>, <button class="word" data-pick="run">running</button>, <button class="word" data-pick="swim">swimming</button>, and <button class="word" data-pick="bike">biking</button>.</p>
+    <p>Inside, I’m <button class="word" data-pick="knit">knitting</button>, <button class="word" data-pick="read">reading</button>, or <button class="word" data-pick="cook">cooking</button>.</p>
+    <p>Give me four numbers and I’ll <button class="word" data-pick="game">make 24</button>.</p>
+  </div>
 
-        <section>
-            <h2>Education</h2>
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title">Brown University</span>
-                    <span class="entry-date">2017 &ndash; 2021</span>
-                </div>
-            </div>
-        </section>
+  <div class="details">
+    <button id="next" aria-label="Next activity">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><path d="M4 14H24M15 5l9 9-9 9"/></svg>
+    </button>
 
-        <section>
-            <h2>Links</h2>
-            <div class="links">
-                <a href="https://www.linkedin.com/in/amyli127/">LinkedIn</a>
-                <a href="https://github.com/amyli358">GitHub</a>
-            </div>
-        </section>
+    <div id="fact" aria-live="polite">
+      <p class="big" id="big">Engineering Manager at Datadog</p>
+      <p class="small"><span id="small">My team builds access controls for both people and AI agents. We’re answering one question: “How do I give agents access to my data, safely?”</span> <a id="link" hidden></a></p>
     </div>
+
+    <div id="game" hidden>
+      <div class="cards" id="cards"></div>
+      <div class="ops" id="ops"></div>
+      <div class="game-links">
+        <button id="undo">Undo</button>
+        <button id="new-hand">New hand</button>
+        <a href="https://the24game.com/">Play the full game at the24game.com →</a>
+      </div>
+      <p id="message" aria-live="polite"></p>
+    </div>
+
+    <p class="contact"><a href="mailto:amyli358@gmail.com">amyli358@gmail.com</a> · <a href="https://github.com/amyli358">GitHub</a> · <a href="https://www.linkedin.com/in/amyli127/">LinkedIn</a></p>
+  </div>
+</main>
 </body>
 </html>
